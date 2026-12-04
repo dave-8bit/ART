@@ -7,17 +7,35 @@
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   font-optical-sizing: auto;
+  color-scheme: dark;
+  color: #e0f2fe;
+  background: #06131f;
 }
 
 body {
   min-width: 320px;
   min-height: 100vh;
+  min-height: 100dvh;
   margin: 0;
-  background: #f8fafc;
+  overflow-x: hidden;
+  background: #06131f;
+  color: #e0f2fe;
 }
 
 button,
 select,
 textarea {
   font: inherit;
+}
+
+::selection {
+  color: #f0fdf4;
+  background: #15803d;
+}
+
+code {
+  border-radius: 0.25rem;
+  background: #0e3a5d;
+  padding: 0.05rem 0.25rem;
+  color: #bae6fd;
 }

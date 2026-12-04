@@ -15,6 +15,17 @@ export const MUSICAL_KEYS = ['C', 'F', 'G', 'Eb', 'Bb'] as const
 
 export type MusicalKey = (typeof MUSICAL_KEYS)[number]
 
+export const SAX_VOICES = ['alto', 'tenor', 'reed', 'keys'] as const
+
+export type SaxVoice = (typeof SAX_VOICES)[number]
+
+export const SAX_VOICE_LABELS: Record<SaxVoice, string> = {
+  alto: 'Alto Sax',
+  tenor: 'Tenor Sax',
+  reed: 'Warm Reed Synth',
+  keys: 'Grand Keys',
+}
+
 export const SOLFEGE_INTERVALS: Record<SolfegeSyllable, number> = {
   DO: 0,
   RE: 2,
@@ -53,9 +64,15 @@ export function getSolfègeNote(
   key: MusicalKey,
   syllable: SolfegeSyllable,
   octave = 4,
+  octaveShift = 0,
 ): string {
-  const midiNote = (octave + 1) * 12 + KEY_ROOT_SEMITONES[key] + SOLFEGE_INTERVALS[syllable]
-  const noteName = CHROMATIC_NOTE_NAMES[midiNote % 12]
+  const midiNote =
+    (octave + 1) * 12 +
+    KEY_ROOT_SEMITONES[key] +
+    SOLFEGE_INTERVALS[syllable] +
+    octaveShift * 12
+  const pitchClass = ((midiNote % 12) + 12) % 12
+  const noteName = CHROMATIC_NOTE_NAMES[pitchClass]
   const noteOctave = Math.floor(midiNote / 12) - 1
 
   return `${noteName}${noteOctave}`
